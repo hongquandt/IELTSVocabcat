@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpen, Bookmark, Cat, CheckCircle2, ChevronDown, FileText, Layers,
-  LayoutGrid, LibraryBig, List, Plus, Search, SearchX, Shapes, X
+  LayoutGrid, LibraryBig, List, Plus, Search, SearchX, Shapes, TextSearch, X
 } from 'lucide-react'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
@@ -14,11 +14,13 @@ import readingCat from './reading-cat.png'
 import { bands, bandName, normalize, topics, useLibrary } from './library'
 import { Flashcards, WordList } from './Study'
 import { AddForm, ConfirmDelete, Sources } from './Dialogs'
+import Reading from './Reading'
 
 const sections = [
   { id: 'library', name: 'Thư viện', icon: BookOpen },
   { id: 'study', name: 'Flashcard', icon: Layers },
-  { id: 'saved', name: 'Đã lưu', icon: Bookmark }
+  { id: 'saved', name: 'Đã lưu', icon: Bookmark },
+  { id: 'reading', name: 'Reading', icon: TextSearch }
 ]
 const topicEntries = Object.entries(topics)
 
@@ -103,6 +105,13 @@ function Filters({ query, setQuery, band, setBand }) {
 function App() {
   const library = useLibrary()
   const [view, setView] = useState('library')
+  const [route, setRoute] = useState(window.location.hash)
+  const reading = route === '#reading' || route.startsWith('#reading/')
+  useEffect(() => {
+    const onRoute = () => setRoute(window.location.hash)
+    window.addEventListener('hashchange', onRoute)
+    return () => window.removeEventListener('hashchange', onRoute)
+  }, [])
   const [savedIds, setSavedIds] = useState(null)
   const [topic, setTopic] = useState('')
   const [band, setBand] = useState(0)
@@ -135,6 +144,11 @@ function App() {
   }
 
   function navigate(next, reset = false) {
+    if (next === 'reading') {
+      window.location.hash = 'reading'
+      return
+    }
+    if (reading) window.location.hash = ''
     if (next === view && !reset) return
     // Freeze the saved deck so removing a bookmark never skips the next card.
     setSavedIds(next === 'study' && view === 'saved' ? library.saved : null)
@@ -153,8 +167,8 @@ function App() {
   }
 
   return <>
-    <Header view={view} navigate={navigate} add={() => setModal({ type: 'add' })} />
-    <main className="container">
+    <Header view={reading ? 'reading' : view} navigate={navigate} add={() => setModal({ type: 'add' })} />
+    {reading ? <Reading route={route} /> : <main className="container">
       <Banner library={library} view={view} />
       {library.storageError && <p className="error">Trình duyệt không lưu được thay đổi. Dữ liệu mới chỉ có trong phiên này.</p>}
       <div className="workspace">
@@ -183,7 +197,7 @@ function App() {
               }} />}
         </div>
       </div>
-    </main>
+    </main>}
     {modal?.type === 'add' && <AddForm {...{ topic, band, library, close }} onAdd={add} />}
     {modal?.type === 'sources' && <Sources close={close} />}
     {modal?.type === 'delete' && <ConfirmDelete word={modal.word} close={close} remove={() => {

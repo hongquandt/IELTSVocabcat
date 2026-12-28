@@ -6,6 +6,19 @@ Chọn chủ đề và band trước khi vào **Flashcard**. Để ôn riêng c�
 
 Thay đổi và tiến độ được lưu bằng localStorage. Dùng cùng trình duyệt, hồ sơ và đường dẫn để tiếp tục học. Bản mở trực tiếp và bản chạy qua Vite có vùng lưu trữ riêng. Nút loa sử dụng giọng tiếng Anh của thiết bị.
 
+## Reading
+
+Trong **Reading**, chọn một trong 27 bài theo ba mức độ, với tổng cộng 207 câu. Bài đọc sử dụng tình huống giả định. Chỉ dùng nội dung trong bài để trả lời.
+
+- **True / False / Not Given** gồm 15 bài với 138 câu. Bạn có thể đánh dấu câu làm căn cứ cho từng nhận định. Với Not Given, phần tô sáng chỉ dẫn tới thông tin liên quan. Lời giải chỉ ra dữ kiện còn thiếu.
+- **Matching Headings** gồm 12 bài với 69 đoạn. Chọn ý chính cho từng đoạn. Mỗi bài có hai tiêu đề thừa. Chạm lại vào tiêu đề đang chọn để trả nó về danh sách.
+
+Chạy `node --test tests/reading.test.js` để kiểm tra cấu trúc dữ liệu và các mốc đáp án. Khi biên tập vẫn cần đọc lại toàn bài để loại cách hiểu mơ hồ, đặc biệt với Not Given và các tiêu đề gần nghĩa.
+
+Chọn đủ đáp án rồi bấm **Chấm bài**. Mỗi đáp án đúng được một điểm. Phần đánh dấu chỉ giúp bạn đối chiếu lý do. Bấm số câu hoặc chữ cái của đoạn để đọc lời giải. **Ôn câu sai** chỉ chấm các câu cần ôn. Điểm lần đầu và điểm tốt nhất tính trên các lượt làm trọn bài. Trình duyệt lưu riêng tiến độ từng bài.
+
+Bài đọc và lời giải được biên soạn cho VocaCat, tham khảo [định dạng IELTS Academic](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading/) và [bài mẫu British Council](https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading).
+
 ## Phát triển
 
 Trên Windows, mở PowerShell trong thư mục `IELTSVocabulary` và chạy lệnh sau để dùng Node.js có sẵn trong workspace.
@@ -19,7 +32,7 @@ Mở địa chỉ `Local` mà Vite in ra và giữ cửa sổ PowerShell mở. N
 Để dùng các lệnh npm khác trong cùng cửa sổ PowerShell, thêm Node.js vào PATH của phiên hiện tại. Ví dụ để tạo lại bản mở trực tiếp, chạy hai dòng sau.
 
 ```powershell
-$env:Path = (Resolve-Path '..\.vnlp-local\tools\node-v20.20.2-win-x64').Path + ';' + $env:Path
+$env:Path = 'D:\AJOB\codeRepo\TASK\.vnlp-local\tools\node-v20.20.2-win-x64;' + $env:Path
 npm.cmd run build
 ```
 
