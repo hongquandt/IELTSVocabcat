@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Cat, Link2, RotateCcw, Search } from 'lucide-react'
 import { Dialog } from './Dialogs'
+import wordData from './wordChainWords.txt?raw'
+import wordCopyright from './wordChainCopyright.txt?raw'
 import { normalize } from './library'
 
 export function DeckBuilder({ words, close, create }) {
@@ -72,9 +74,25 @@ yak yam yap yaw yay yes yet yolk yawn year yell yoga yoyo yarn yard young youth 
 zoo zip zap zest zero zone zinc zoom zebra zipper zigzag zombie zodiac
 `.trim().split(/\s+/)
 
+// wordlist-english 1.2.1, SCOWL levels 10–60. The first line contains levels 10–20.
+const [commonLine, extendedLine] = wordData.trim().split(/\r?\n/)
+const preferred = new Set([...everyday, ...commonLine.split(' ')])
+const baseWords = [...preferred, ...extendedLine.split(' ')]
+
 export function WordChain({ words }) {
-  const dictionary = useMemo(() => new Set([...everyday, ...words.map(word => word.term.trim().toLowerCase())
-    .filter(term => /^[a-z]+$/.test(term))]), [words])
+  const { dictionary, byLetter } = useMemo(() => {
+    const dictionary = new Set(baseWords)
+    for (const { term } of words) {
+      const word = term.trim().toLowerCase()
+      if (/^[a-z]+$/.test(word)) dictionary.add(word)
+    }
+    const byLetter = new Map()
+    for (const word of dictionary) {
+      if (!byLetter.has(word[0])) byLetter.set(word[0], [])
+      byLetter.get(word[0]).push(word)
+    }
+    return { dictionary, byLetter }
+  }, [words])
   const [history, setHistory] = useState([])
   const [input, setInput] = useState('')
   const [feedback, setFeedback] = useState('')
@@ -97,14 +115,16 @@ export function WordChain({ words }) {
     if (used.has(term)) return setFeedback('Từ này đã xuất hiện trong ván. Hãy thử từ khác.')
     if (!dictionary.has(term)) return setFeedback('Từ này chưa có trong kho trò chơi. Bạn có thể dùng gợi ý.')
     const next = [...history, { author: 'Bạn', term }]
-    const remaining = [...dictionary].filter(word => word !== term && !used.has(word))
-    const choices = remaining.filter(word => word.startsWith(term.at(-1)))
-    const starts = new Map()
-    for (const word of remaining) starts.set(word[0], (starts.get(word[0]) || 0) + 1)
-    const playable = choices.filter(word => starts.get(word.at(-1)) > Number(word[0] === word.at(-1)))
+    const taken = new Set([...used, term])
+    const choices = byLetter.get(term.at(-1)).filter(word => !taken.has(word))
+    const counts = new Map([...byLetter].map(([letter, list]) => [letter, list.length]))
+    for (const word of taken) counts.set(word[0], counts.get(word[0]) - 1)
+    const playable = choices.filter(word => counts.get(word.at(-1)) > Number(word[0] === word.at(-1)))
     if (!choices.length) setResult('Bạn thắng! Mèo đã hết từ để nối.')
     else {
-      const pool = playable.length ? playable : choices
+      const candidates = playable.length ? playable : choices
+      const familiar = candidates.filter(word => preferred.has(word))
+      const pool = familiar.length ? familiar : candidates
       next.push({ author: 'Mèo', term: pool[Math.floor(Math.random() * pool.length)] })
       if (!playable.length) setResult('Hết từ để nối sau lượt của Mèo. Ván chơi kết thúc.')
     }
@@ -140,10 +160,16 @@ export function WordChain({ words }) {
           <button className="primary">Gửi <ArrowRight size={16} /></button></div>
         <div className="chain-help"><span role="status">{feedback}</span>
           <button type="button" className="quiet" onClick={() => {
-            const options = [...dictionary].filter(word => word.startsWith(last) && !used.has(word))
+            const available = (last ? byLetter.get(last) : [...preferred]).filter(word => !used.has(word))
+            const familiar = available.filter(word => preferred.has(word))
+            const options = familiar.length ? familiar : available
             setFeedback('Thử từ “' + options[Math.floor(Math.random() * options.length)] + '”.')
           }}><Search size={15} />Gợi ý</button></div>
       </form>}
+      <details style={{ marginTop: 16 }}><summary>Nguồn từ điển · {dictionary.size.toLocaleString('vi-VN')} từ và dạng từ</summary>
+        <p>SCOWL qua wordlist-english 1.2.1, kết hợp với từ vựng VocaCat.</p>
+        <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: 180, overflow: 'auto' }}>{wordCopyright}</pre>
+      </details>
     </section>
   </main>
 }
