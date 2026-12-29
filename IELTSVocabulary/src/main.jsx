@@ -15,12 +15,16 @@ import { bands, bandName, normalize, topics, useLibrary } from './library'
 import { Flashcards, WordList } from './Study'
 import { AddForm, ConfirmDelete, Sources } from './Dialogs'
 import Reading from './Reading'
+import { DeckBuilder, WordChain } from './WordGames'
+import { Link2 } from 'lucide-react'
+import './wordGames.css'
 
 const sections = [
   { id: 'library', name: 'Thư viện', icon: BookOpen },
   { id: 'study', name: 'Flashcard', icon: Layers },
   { id: 'saved', name: 'Đã lưu', icon: Bookmark },
-  { id: 'reading', name: 'Reading', icon: TextSearch }
+  { id: 'reading', name: 'Reading', icon: TextSearch },
+  { id: 'chain', name: 'Nối từ', icon: Link2 }
 ]
 const topicEntries = Object.entries(topics)
 
@@ -107,6 +111,8 @@ function App() {
   const [view, setView] = useState('library')
   const [route, setRoute] = useState(window.location.hash)
   const reading = route === '#reading' || route.startsWith('#reading/')
+  const chain = route === '#chain'
+  const [deckName, setDeckName] = useState('')
   useEffect(() => {
     const onRoute = () => setRoute(window.location.hash)
     window.addEventListener('hashchange', onRoute)
@@ -144,11 +150,11 @@ function App() {
   }
 
   function navigate(next, reset = false) {
-    if (next === 'reading') {
-      window.location.hash = 'reading'
+    if (next === 'reading' || next === 'chain') {
+      window.location.hash = next
       return
     }
-    if (reading) window.location.hash = ''
+    if (reading || chain) window.location.hash = ''
     if (next === view && !reset) return
     // Freeze the saved deck so removing a bookmark never skips the next card.
     setSavedIds(next === 'study' && view === 'saved' ? library.saved : null)
@@ -156,6 +162,16 @@ function App() {
       clearFilters()
     }
     setView(next)
+    setDeckName('')
+  }
+
+  function studyDeck(deck) {
+    clearFilters()
+    setSavedIds(deck.ids)
+    setDeckName(deck.name)
+    setView('study')
+    close()
+    window.scrollTo(0, 0)
   }
 
   function add(word) {
@@ -167,19 +183,27 @@ function App() {
   }
 
   return <>
-    <Header view={reading ? 'reading' : view} navigate={navigate} add={() => setModal({ type: 'add' })} />
-    {reading ? <Reading route={route} /> : <main className="container">
+    <Header view={reading ? 'reading' : chain ? 'chain' : view} navigate={navigate} add={() => setModal({ type: 'add' })} />
+    {reading ? <Reading route={route} /> : chain ? <WordChain words={library.words} /> : <main className="container">
       <Banner library={library} view={view} />
       {library.storageError && <p className="error">Trình duyệt không lưu được thay đổi. Dữ liệu mới chỉ có trong phiên này.</p>}
       <div className="workspace">
         <Topics words={matches} selected={topic} select={key => { setTopic(key); setPage(1) }}
           sources={() => setModal({ type: 'sources' })} />
         <div className="results" ref={resultsRef}>
+          {view === 'saved' && <section className="panel deck-shelf">
+            <div className="spread"><h2>Bộ flashcard của bạn</h2>
+              <button className="primary" disabled={!pool.length} onClick={() => setModal({ type: 'deck' })}><Plus size={16} />Tạo bộ thẻ</button></div>
+            {library.decks.map(deck => <button className="deck-item" key={deck.id} onClick={() => studyDeck(deck)}>
+              <Layers size={18} /><strong>{deck.name}</strong><span>{deck.ids.filter(id => library.words.some(w => w.id === id)).length} thẻ</span>
+            </button>)}
+            {!pool.length && <p>Lưu từ trong thư viện để chọn chúng vào bộ thẻ.</p>}
+          </section>}
           <Filters query={query} band={band} setQuery={value => { setQuery(value); setPage(1) }}
             setBand={value => { setBand(value); setPage(1) }} />
           {view === 'study' && <div className="study-nav spread">
             <button className="quiet" onClick={() => navigate(ids ? 'saved' : 'library')}><List size={17} />Về danh sách</button>
-            {ids && <button className="quiet" onClick={() => setSavedIds(null)}>Đang ôn từ đã lưu <X size={16} /></button>}
+            {ids && <button className="quiet" onClick={() => { setSavedIds(null); setDeckName('') }}>{deckName || 'Đang ôn từ đã lưu'} <X size={16} /></button>}
           </div>}
           {words.length === 0 ? <div className="panel empty">
             <SearchX size={36} />
@@ -199,6 +223,7 @@ function App() {
       </div>
     </main>}
     {modal?.type === 'add' && <AddForm {...{ topic, band, library, close }} onAdd={add} />}
+    {modal?.type === 'deck' && <DeckBuilder words={pool} close={close} create={deck => { library.addDeck(deck); studyDeck(deck) }} />}
     {modal?.type === 'sources' && <Sources close={close} />}
     {modal?.type === 'delete' && <ConfirmDelete word={modal.word} close={close} remove={() => {
       library.remove(modal.word.id)

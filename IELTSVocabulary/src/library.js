@@ -41,12 +41,13 @@ const initial = { added: [], removed: [], saved: [], learned: [] }
 function readLibrary() {
   try {
     const data = JSON.parse(localStorage.getItem(key))
-    if (!data) return initial
-    if (Object.keys(initial).every(field => Array.isArray(data[field]))) return data
+    if (data && Object.keys(initial).every(field => Array.isArray(data[field]))) {
+      return { ...data, decks: Array.isArray(data.decks) ? data.decks : [] }
+    }
   } catch {
     // The page can still be used when storage is blocked.
   }
-  return initial
+  return { ...initial, decks: [] }
 }
 
 export function useLibrary() {
@@ -77,6 +78,7 @@ export function useLibrary() {
       added: old.added.filter(word => word.id !== id),
       removed: id.startsWith('custom-') ? old.removed : [...old.removed, id],
       saved: old.saved.filter(without),
+      decks: old.decks.map(deck => ({ ...deck, ids: deck.ids.filter(without) })).filter(deck => deck.ids.length),
       learned: old.learned.filter(without)
     }))
   }
@@ -93,5 +95,9 @@ export function useLibrary() {
     const builtIn = vocabulary.filter(word => !removed.has(word.id) && !custom.has(wordKey(word)))
     return [...data.added, ...builtIn]
   }, [data.added, data.removed])
-  return { ...data, words, add, remove, mark, storageError }
+  function addDeck(deck) {
+    setData(old => ({ ...old, decks: [deck, ...old.decks] }))
+  }
+
+  return { ...data, words, add, addDeck, remove, mark, storageError }
 }

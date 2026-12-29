@@ -1,0 +1,34 @@
+.deck-shelf, .chain-panel { padding: clamp(15px, 3vw, 26px); margin-bottom: 18px }
+.deck-shelf h2, .chain-panel h2 { font-size: clamp(17px, 3vw, 22px) }
+.deck-shelf p { margin-top: 12px; color: var(--muted) }
+.deck-shelf .spread { flex-wrap: wrap; gap: 10px }
+.deck-item { display: flex; width: 100%; text-align: left; justify-content: flex-start; margin-top: 10px; padding: 12px; gap: 10px; background: #fff5eb }
+.deck-item strong { overflow-wrap: anywhere }
+.deck-item span { margin-left: auto; white-space: nowrap; font-size: 13px }
+.deck-checks { max-height: min(35vh, 300px); overflow: auto; border-block: 1px solid var(--line) }
+.deck-checks label { display: flex; flex-direction: row; gap: 12px; align-items: center; padding: 10px 2px; margin: 0; cursor: pointer }
+.deck-checks input { width: 18px; height: 18px; flex: none; accent-color: var(--orange) }
+.deck-checks small { display: block; color: var(--muted); font-weight: normal }
+.chain-page { padding-bottom: 48px }
+.chain-page .banner { gap: 15px }
+.chain-page .banner p { margin-top: 8px; max-width: 50ch }
+.chain-page .banner > svg { color: var(--rust); flex-shrink: 0 }
+.chain-panel { max-width: 760px; margin-inline: auto }
+.chain-panel h2, .chain-input, .chain-help { display: flex; align-items: center; gap: 8px }
+.chain-log { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: clamp(170px, 32vh, 330px); overflow: auto; background: #f6f8fa; border-radius: 12px; padding: 16px; margin: 16px 0 }
+.chain-empty { margin: auto; color: var(--muted); text-align: center }
+.chain-turn { padding: 7px 13px; border-radius: 10px; background: #dff3ed; max-width: 90%; overflow-wrap: anywhere }
+.chain-turn.mine { align-self: flex-end; background: #ffead9 }
+.chain-turn small { display: block; font-size: 11px }
+.chain-turn em { color: var(--rust); font-style: normal; text-decoration: underline }
+.chain-input { margin-top: 7px }
+.chain-help { justify-content: space-between; min-height: 35px; color: var(--muted); font-size: 13px }
+.chain-help button { flex: none }
+@media (min-width: 691px) and (max-width: 920px) {
+  .header-inner nav { gap: 6px }
+  .header-inner nav button { font-size: 13px }
+}
+@media (max-width: 510px) {
+  .header-inner nav button { flex-direction: column; font-size: 12px; gap: 2px }
+  .chain-page .banner > svg { display: none }
+}
