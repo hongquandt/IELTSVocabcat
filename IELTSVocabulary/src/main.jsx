@@ -16,7 +16,8 @@ import { Flashcards, WordList } from './Study'
 import { AddForm, ConfirmDelete, Sources } from './Dialogs'
 import Reading from './Reading'
 import { DeckBuilder, WordChain } from './WordGames'
-import { Link2 } from 'lucide-react'
+import { Link2, Mic } from 'lucide-react'
+import Speaking from './Speaking'
 import './wordGames.css'
 
 const sections = [
@@ -24,7 +25,8 @@ const sections = [
   { id: 'study', name: 'Flashcard', icon: Layers },
   { id: 'saved', name: 'Đã lưu', icon: Bookmark },
   { id: 'reading', name: 'Reading', icon: TextSearch },
-  { id: 'chain', name: 'Nối từ', icon: Link2 }
+  { id: 'chain', name: 'Nối từ', icon: Link2 },
+  { id: 'speaking', name: 'Speaking', icon: Mic }
 ]
 const topicEntries = Object.entries(topics)
 
@@ -112,6 +114,8 @@ function App() {
   const [route, setRoute] = useState(window.location.hash)
   const reading = route === '#reading' || route.startsWith('#reading/')
   const chain = route === '#chain'
+  const speaking = route === '#speaking' || route.startsWith('#speaking/')
+  const routedView = speaking ? 'speaking' : reading ? 'reading' : chain ? 'chain' : null
   const [deckId, setDeckId] = useState('')
   useEffect(() => {
     const onRoute = () => setRoute(window.location.hash)
@@ -150,12 +154,12 @@ function App() {
   }
 
   function navigate(next, reset = false) {
-    if (next === 'reading' || next === 'chain') {
+    if (next === 'reading' || next === 'chain' || next === 'speaking') {
       window.location.hash = next
       return
     }
-    if (reading || chain) window.location.hash = ''
-    if (next === view && !reading && !chain && !reset) return
+    if (routedView) window.location.hash = ''
+    if (next === view && !routedView && !reset) return
     setSavedIds(null)
     if (next === 'saved' || view === 'saved' || savedIds || reset) {
       clearFilters()
@@ -187,8 +191,8 @@ function App() {
   }
 
   return <>
-    <Header view={reading ? 'reading' : chain ? 'chain' : view} navigate={navigate} add={() => setModal({ type: 'add' })} />
-    {reading ? <Reading route={route} /> : chain ? <WordChain words={library.words} /> : <main className="container">
+    <Header view={routedView ?? view} navigate={navigate} add={() => setModal({ type: 'add' })} />
+    {speaking ? <Speaking route={route} /> : reading ? <Reading route={route} /> : chain ? <WordChain words={library.words} /> : <main className="container">
       <Banner library={library} view={view} />
       {view === 'study' && <section className="study-source" aria-label="Chế độ flashcard">
         <div className="source-buttons" role="group" aria-label="Nguồn từ để học">
