@@ -16,7 +16,7 @@ import { Flashcards, WordList } from './Study'
 import { AddForm, ConfirmDelete, Sources } from './Dialogs'
 import Reading from './Reading'
 import { DeckBuilder, WordChain } from './WordGames'
-import { Link2, Mic } from 'lucide-react'
+import { GraduationCap, Link2, Mic } from 'lucide-react'
 import Speaking from './Speaking'
 import './wordGames.css'
 
@@ -24,9 +24,8 @@ const sections = [
   { id: 'library', name: 'Thư viện', icon: BookOpen },
   { id: 'study', name: 'Flashcard', icon: Layers },
   { id: 'saved', name: 'Đã lưu', icon: Bookmark },
-  { id: 'reading', name: 'Reading', icon: TextSearch },
-  { id: 'chain', name: 'Nối từ', icon: Link2 },
-  { id: 'speaking', name: 'Speaking', icon: Mic }
+  { id: 'ielts', name: 'Luyện IELTS', icon: GraduationCap },
+  { id: 'chain', name: 'Nối từ', icon: Link2 }
 ]
 const topicEntries = Object.entries(topics)
 
@@ -112,10 +111,10 @@ function App() {
   const library = useLibrary()
   const [view, setView] = useState('library')
   const [route, setRoute] = useState(window.location.hash)
-  const reading = route === '#reading' || route.startsWith('#reading/')
+  const reading = route === '#ielts' || route === '#reading' || route.startsWith('#reading/')
   const chain = route === '#chain'
   const speaking = route === '#speaking' || route.startsWith('#speaking/')
-  const routedView = speaking ? 'speaking' : reading ? 'reading' : chain ? 'chain' : null
+  const routedView = speaking || reading ? 'ielts' : chain ? 'chain' : null
   const [deckId, setDeckId] = useState('')
   useEffect(() => {
     const onRoute = () => setRoute(window.location.hash)
@@ -154,8 +153,8 @@ function App() {
   }
 
   function navigate(next, reset = false) {
-    if (next === 'reading' || next === 'chain' || next === 'speaking') {
-      window.location.hash = next
+    if (next === 'ielts' || next === 'chain') {
+      window.location.hash = next === 'ielts' && speaking ? 'speaking' : next
       return
     }
     if (routedView) window.location.hash = ''
@@ -192,6 +191,10 @@ function App() {
 
   return <>
     <Header view={routedView ?? view} navigate={navigate} add={() => setModal({ type: 'add' })} />
+    {routedView === 'ielts' && <div className="container skill-switch" role="group" aria-label="Chọn kỹ năng IELTS">
+      <a href="#reading" aria-current={reading ? 'page' : undefined}><TextSearch size={17} />Reading</a>
+      <a href="#speaking" aria-current={speaking ? 'page' : undefined}><Mic size={17} />Speaking</a>
+    </div>}
     {speaking ? <Speaking route={route} /> : reading ? <Reading route={route} /> : chain ? <WordChain words={library.words} /> : <main className="container">
       <Banner library={library} view={view} />
       {view === 'study' && <section className="study-source" aria-label="Chế độ flashcard">

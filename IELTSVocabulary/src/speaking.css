@@ -1,46 +1,32 @@
-.speaking { padding-block: 26px 56px }
-.s-hero { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: clamp(20px, 4vw, 42px); background: #e8f4ef; border: 1px solid #d2e7dd; border-radius: 20px }
-.s-hero h1 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.04em; margin: 4px 0 10px; line-height: 1.16 }
-.s-hero em, .s-hero p { color: #216a55 }
-.s-hero p { font-size: 13px; font-weight: 700 }
-.s-hero span { color: #415950; line-height: 1.6 }
-.s-mic { width: clamp(50px, 8vw, 90px); height: auto; padding: 12px; border: 1px solid #bfdccc; border-radius: 50%; color: #28765e; background: #f6fcf8; transform: rotate(-12deg) }
-.s-tools { margin: 24px 0 }
-.s-search { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; display: flex; align-items: center; gap: 9px; color: var(--muted); max-width: 520px }
-.s-search input { padding: 12px 0; width: 100%; border: none; background: transparent }
-.s-filters { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px }
-.s-filters button { background: white; border: 1px solid var(--line); padding: 8px 12px; font-size: 13px }
-.s-filters [aria-pressed=true] { color: white; background: #226b56; border-color: #226b56 }
-.s-group { margin-top: 26px }
-.s-group h2 { display: flex; align-items: center; gap: 9px; font-size: 19px; margin-bottom: 12px }
-.s-group h2 svg { color: #28765e }
-.s-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: 10px }
-.s-grid a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 13px; color: var(--ink); text-decoration: none; background: white }
-.s-grid a:hover, .s-questions details[open] { border-color: #8ebcaa }
-.s-grid a span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px }
-.s-grid a svg { color: #28765e }
-.speaking.practice { max-width: 830px }
-.s-back { display: inline-flex; align-items: center; gap: 8px; color: #216a55; margin-bottom: 16px; text-decoration: none; font-weight: 600 }
-.s-questions { margin-top: 20px; display: grid; gap: 12px }
-.s-questions details { background: white; border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.skill-switch { display: flex; gap: 6px; padding-top: 18px }
+.skill-switch a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
+  border-radius: 10px; border: 1px solid var(--line); color: var(--muted);
+  background: white; text-decoration: none; font-weight: 600;
+}
+.skill-switch a[aria-current], .skill-switch a:hover { color: var(--rust); background: var(--peach); border-color: #f4b489 }
+.skill-switch + main .banner { margin-top: 16px }
+.speaking .topic-list svg, .s-group h2 svg { color: var(--rust) }
+.s-group { padding: 18px 20px; margin-bottom: 16px }
+.s-group h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 10px }
+.s-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 24px }
+.s-grid a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 4px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none }
+.s-grid a:hover { color: var(--rust); background: var(--peach) }
+.s-grid a span { display: block; font-size: 13px; color: var(--muted); margin-top: 3px }
+.s-grid a svg { color: var(--rust) }
+.s-questions { display: grid; gap: 12px; margin-top: 16px; max-width: 84ch }
+.s-questions details { overflow: hidden }
 .s-questions summary { display: flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; padding: 17px; line-height: 1.5 }
 .s-questions summary::-webkit-details-marker { display: none }
-.s-questions summary:focus-visible { outline: 3px solid #ed9d67; outline-offset: -3px }
-.s-number { background: #edf6f1; color: #216a55; border-radius: 8px; min-width: 28px; text-align: center; padding-block: 3px }
+.s-questions summary:focus-visible { outline: 3px solid #ffb883; outline-offset: -3px }
+.s-number { background: var(--peach); color: var(--rust); border-radius: 8px; min-width: 28px; text-align: center; padding-block: 3px }
 .s-questions summary svg { margin-left: auto }
 .s-questions [open] summary svg { transform: rotate(180deg) }
-.s-answer { background: #f4f9f6; border-radius: 9px; margin: 0 16px 16px; padding: 14px 17px }
-.s-answer b { color: #216a55; font-size: 12px }
-.s-answer p { margin-top: 5px; line-height: 1.75; font-size: 16px }
-@media (max-width: 1100px) { .header-inner nav { gap: 8px } }
-@media (min-width: 691px) and (max-width: 820px) { .header-inner nav button { flex-direction: column; gap: 3px } }
+.s-answer { border-left: 3px solid var(--orange); background: var(--peach); margin: 0 17px 17px; padding: 12px 15px; border-radius: 0 9px 9px 0 }
+.s-answer b { color: var(--rust); font-size: 12px }
+.s-answer p { margin-top: 4px; line-height: 1.75; font-size: 16px }
 @media (max-width: 580px) {
-  .header-inner nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 0 }
-  .header-inner nav button { flex-direction: column; gap: 2px; font-size: clamp(10px,2.8vw,12px); padding: 0 }
-  .s-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .s-grid a { padding: 12px }
-  .s-grid a svg { display: none }
-  .s-hero { gap: 8px }
-  .s-filters { gap: 5px }
-  .s-filters button { font-size: 12px; padding: 7px 9px }
+  .s-group { padding: 15px }
+  .s-grid { grid-template-columns: 1fr }
+  .skill-switch { padding-top: 12px }
 }
