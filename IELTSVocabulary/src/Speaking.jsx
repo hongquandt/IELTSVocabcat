@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Coffee, Compass, Headphon
 import readingCat from './reading-cat.png'
 import { normalize } from './library'
 import { speakingTopics } from './speakingTopics'
+import AnswerPractice from './AnswerPractice'
 import './speaking.css'
 
 const groups = [
@@ -25,12 +26,7 @@ export default function Speaking({ route }) {
     <div className="lesson-top"><a className="s-back" href="#speaking"><ArrowLeft size={17} />Chọn chủ đề</a><span>Speaking Part 1 · {topic.vi}</span></div>
     <h1 className="lesson-title" lang="en">{topic.name}</h1>
     <p className="hint">Tự trả lời thành tiếng, rồi mở câu hỏi để xem mẫu.</p>
-    <section className="s-questions" aria-label="Câu hỏi luyện nói">
-      {topic.questions.map(([question, answer], i) => <details className="panel" key={question}>
-        <summary><span className="s-number">{i + 1}</span><strong lang="en">{question}</strong><ChevronDown size={18} /></summary>
-        <div className="s-answer"><b>Trả lời mẫu</b><p lang="en">{answer}</p></div>
-      </details>)}
-    </section>
+    <AnswerPractice key={topic.id} questions={topic.questions} />
   </main>
 
   const visible = speakingTopics.filter(item => (group === -1 || item.group === group) &&
