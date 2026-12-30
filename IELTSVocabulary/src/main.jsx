@@ -112,7 +112,7 @@ function App() {
   const [route, setRoute] = useState(window.location.hash)
   const reading = route === '#reading' || route.startsWith('#reading/')
   const chain = route === '#chain'
-  const [deckName, setDeckName] = useState('')
+  const [deckId, setDeckId] = useState('')
   useEffect(() => {
     const onRoute = () => setRoute(window.location.hash)
     window.addEventListener('hashchange', onRoute)
@@ -155,20 +155,24 @@ function App() {
       return
     }
     if (reading || chain) window.location.hash = ''
-    if (next === view && !reset) return
-    // Freeze the saved deck so removing a bookmark never skips the next card.
-    setSavedIds(next === 'study' && view === 'saved' ? library.saved : null)
-    if (next === 'saved' || (next === 'library' && (view === 'saved' || savedIds)) || reset) {
+    if (next === view && !reading && !chain && !reset) return
+    setSavedIds(null)
+    if (next === 'saved' || view === 'saved' || savedIds || reset) {
       clearFilters()
     }
     setView(next)
-    setDeckName('')
+    setDeckId('')
+  }
+
+  function selectStudySource(ids, id = '') {
+    // Snapshot membership for this round so removing a bookmark never skips a card.
+    setSavedIds(ids)
+    setDeckId(id)
+    clearFilters()
   }
 
   function studyDeck(deck) {
-    clearFilters()
-    setSavedIds(deck.ids)
-    setDeckName(deck.name)
+    selectStudySource(deck.ids, deck.id)
     setView('study')
     close()
     window.scrollTo(0, 0)
@@ -186,6 +190,25 @@ function App() {
     <Header view={reading ? 'reading' : chain ? 'chain' : view} navigate={navigate} add={() => setModal({ type: 'add' })} />
     {reading ? <Reading route={route} /> : chain ? <WordChain words={library.words} /> : <main className="container">
       <Banner library={library} view={view} />
+      {view === 'study' && <section className="study-source" aria-label="Chế độ flashcard">
+        <div className="source-buttons" role="group" aria-label="Nguồn từ để học">
+          <button aria-pressed={ids === null} onClick={() => { if (ids !== null) selectStudySource(null) }}>
+            <LibraryBig size={18} />Toàn bộ thư viện <small>{library.words.length}</small>
+          </button>
+          <button aria-pressed={ids !== null} onClick={() => { if (ids === null) selectStudySource(library.saved) }}>
+            <Bookmark size={18} />Từ đã lưu <small>{library.saved.length}</small>
+          </button>
+        </div>
+        {ids !== null && library.decks.length > 0 && <label className="study-decks">Bộ thẻ
+          <select value={deckId} onChange={event => {
+            const deck = library.decks.find(item => item.id === event.target.value)
+            selectStudySource(deck?.ids ?? library.saved, deck?.id)
+          }}>
+            <option value="">Tất cả từ đã lưu</option>
+            {library.decks.map(deck => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+          </select>
+        </label>}
+      </section>}
       {library.storageError && <p className="error">Trình duyệt không lưu được thay đổi. Dữ liệu mới chỉ có trong phiên này.</p>}
       <div className="workspace">
         <Topics words={matches} selected={topic} select={key => { setTopic(key); setPage(1) }}
@@ -203,7 +226,6 @@ function App() {
             setBand={value => { setBand(value); setPage(1) }} />
           {view === 'study' && <div className="study-nav spread">
             <button className="quiet" onClick={() => navigate(ids ? 'saved' : 'library')}><List size={17} />Về danh sách</button>
-            {ids && <button className="quiet" onClick={() => { setSavedIds(null); setDeckName('') }}>{deckName || 'Đang ôn từ đã lưu'} <X size={16} /></button>}
           </div>}
           {words.length === 0 ? <div className="panel empty">
             <SearchX size={36} />
@@ -212,7 +234,7 @@ function App() {
               : ids ? <button className="outline" onClick={() => navigate('library')}>Mở thư viện</button>
               : <button className="primary" onClick={() => setModal({ type: 'add' })}>Thêm từ</button>}
           </div> : view === 'study' ?
-            <Flashcards key={JSON.stringify([topic, band, search, Boolean(ids)])} words={words} library={library}
+            <Flashcards key={JSON.stringify([topic, band, search, Boolean(ids), deckId])} words={words} library={library}
               notify={notify} back={() => navigate(ids ? 'saved' : 'library')} />
             : <WordList words={words} library={library} onDelete={word => setModal({ type: 'delete', word })}
               notify={notify} page={page} move={next => {
