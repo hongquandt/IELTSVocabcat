@@ -106,7 +106,7 @@ export default function AnswerPractice({ questions }) {
       {questions.map(([question, answer], i) => <details className="panel" key={question}
         onToggle={event => { if (!event.currentTarget.open && active === i) stop() }}>
         <summary><span className="s-number">{i + 1}</span><strong lang="en">{question}</strong><ChevronDown size={18} /></summary>
-        <div className="s-answer"><div className="spread"><b>Trả lời mẫu</b>
+        <div className="s-answer"><div className="spread"><b>Trả lời mẫu · Mục tiêu 7.0+</b>
           <button type="button" className="s-listen" disabled={!supported} onClick={() => listen(i)}>
             {active === i ? <Square size={15} /> : <Volume2 size={17} />}
             {active === i ? 'Dừng đọc' : 'Nghe câu trả lời'}
