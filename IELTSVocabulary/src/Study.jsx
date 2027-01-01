@@ -37,6 +37,12 @@ function SaveButton({ word, library }) {
   </button>
 }
 
+function UsageSource({ word }) {
+  if (!word.source) return null
+  const [name, url] = word.source
+  return <small><a href={url} target="_blank" rel="noreferrer">Tra cách dùng · {name}</a></small>
+}
+
 function Example({ word }) {
   if (!word.example) return null
   const index = word.example.toLowerCase().indexOf(word.term.toLowerCase())
@@ -106,6 +112,7 @@ export function WordList({ words, library, onDelete, notify, page, move }) {
         <div className="definition">
           <div>{word.meaning}</div>
           <Example word={word} />
+          <UsageSource word={word} />
         </div>
         <Band level={word.band} />
         <div className="row-actions">
@@ -199,6 +206,7 @@ export function Flashcards({ words, library, notify, back }) {
       </button>
       <AudioButton word={word} notify={notify} />
     </div>
+    {flipped && <UsageSource word={word} />}
     <div className="study-buttons">
       <button className="outline" onClick={() => answer(false)}><X size={18} />Chưa nhớ</button>
       <button className="primary" onClick={() => answer(true)}><Check size={18} />Đã thuộc</button>

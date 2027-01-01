@@ -28,6 +28,7 @@ const sections = [
   { id: 'chain', name: 'Nối từ', icon: Link2 }
 ]
 const topicEntries = Object.entries(topics)
+const fullLibrary = { mode: 'library' }
 
 function Header({ view, navigate, add }) {
   return <header>
@@ -116,13 +117,12 @@ function App() {
   const chain = route === '#chain'
   const speaking = route === '#speaking' || route.startsWith('#speaking/')
   const routedView = speaking || reading ? 'ielts' : chain ? 'chain' : null
-  const [deckId, setDeckId] = useState('')
+  const [studySource, setStudySource] = useState(fullLibrary)
   useEffect(() => {
     const onRoute = () => setRoute(window.location.hash)
     window.addEventListener('hashchange', onRoute)
     return () => window.removeEventListener('hashchange', onRoute)
   }, [])
-  const [savedIds, setSavedIds] = useState(null)
   const [topic, setTopic] = useState('')
   const [band, setBand] = useState(0)
   const [query, setQuery] = useState('')
@@ -132,8 +132,8 @@ function App() {
   const noticeTimer = useRef()
   const resultsRef = useRef()
 
-  const ids = view === 'saved' ? library.saved : savedIds
-  const collocationView = view === 'library' && collocationsOnly
+  const ids = view === 'saved' ? library.saved : view === 'study' ? studySource.ids : null
+  const collocationView = (view === 'library' && collocationsOnly) || (view === 'study' && studySource.mode === 'collocations')
   const collocations = library.words.filter(word => word.pos === 'collocation')
   const pool = ids ? library.words.filter(word => ids.includes(word.id)) : collocationView ? collocations : library.words
   const search = normalize(query)
@@ -162,23 +162,31 @@ function App() {
     }
     if (routedView) window.location.hash = ''
     if (next === view && !routedView && !reset) return
-    setSavedIds(null)
-    if (next === 'saved' || view === 'saved' || savedIds || reset) {
+    if (next === 'saved' || view === 'saved' || studySource.mode !== 'library' || reset) {
       clearFilters()
     }
     setView(next)
-    setDeckId('')
+    setStudySource(fullLibrary)
   }
 
-  function selectStudySource(ids, id = '') {
-    // Snapshot membership for this round so removing a bookmark never skips a card.
-    setSavedIds(ids)
-    setDeckId(id)
+  function selectStudySource(source) {
+    setStudySource(source)
     clearFilters()
   }
 
+  function studyCollocations() {
+    selectStudySource({ mode: 'collocations' })
+    setView('study')
+    window.scrollTo(0, 0)
+  }
+
+  function backToList() {
+    setCollocationsOnly(studySource.mode === 'collocations')
+    navigate(studySource.mode === 'saved' ? 'saved' : 'library')
+  }
+
   function studyDeck(deck) {
-    selectStudySource(deck.ids, deck.id)
+    selectStudySource({ mode: 'saved', ids: deck.ids, deckId: deck.id })
     setView('study')
     close()
     window.scrollTo(0, 0)
@@ -210,21 +218,27 @@ function App() {
             <Link2 size={17} />Collocations <small>{collocations.length}</small>
           </button>
         </div>
-        {collocationsOnly && <p className="hint">Học các từ thường đi cùng nhau. Chọn band luyện tập gợi ý bên dưới.</p>}
+        {collocationsOnly && <>
+          <button className="outline" onClick={studyCollocations}><Layers size={17} />Ôn tất cả collocations</button>
+          <p className="hint">Học các từ thường đi cùng nhau. Chọn band luyện tập gợi ý bên dưới.</p>
+        </>}
       </section>}
       {view === 'study' && <section className="study-source" aria-label="Chế độ flashcard">
         <div className="source-buttons" role="group" aria-label="Nguồn từ để học">
-          <button aria-pressed={ids === null} onClick={() => { if (ids !== null) selectStudySource(null) }}>
+          <button aria-pressed={studySource.mode === 'library'} onClick={() => { if (studySource.mode !== 'library') selectStudySource(fullLibrary) }}>
             <LibraryBig size={18} />Toàn bộ thư viện <small>{library.words.length}</small>
           </button>
-          <button aria-pressed={ids !== null} onClick={() => { if (ids === null) selectStudySource(library.saved) }}>
+          <button aria-pressed={studySource.mode === 'saved'} onClick={() => { if (studySource.mode !== 'saved') selectStudySource({ mode: 'saved', ids: library.saved }) }}>
             <Bookmark size={18} />Từ đã lưu <small>{library.saved.length}</small>
           </button>
+          <button aria-pressed={studySource.mode === 'collocations'} onClick={() => { if (studySource.mode !== 'collocations') studyCollocations() }}>
+            <Link2 size={17} />Collocations <small>{collocations.length}</small>
+          </button>
         </div>
-        {ids !== null && library.decks.length > 0 && <label className="study-decks">Bộ thẻ
-          <select value={deckId} onChange={event => {
+        {studySource.mode === 'saved' && library.decks.length > 0 && <label className="study-decks">Bộ thẻ
+          <select value={studySource.deckId ?? ''} onChange={event => {
             const deck = library.decks.find(item => item.id === event.target.value)
-            selectStudySource(deck?.ids ?? library.saved, deck?.id)
+            selectStudySource({ mode: 'saved', ids: deck?.ids ?? library.saved, deckId: deck?.id })
           }}>
             <option value="">Tất cả từ đã lưu</option>
             {library.decks.map(deck => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
@@ -247,7 +261,7 @@ function App() {
           <Filters query={query} band={band} setQuery={value => { setQuery(value); setPage(1) }}
             setBand={value => { setBand(value); setPage(1) }} />
           {view === 'study' && <div className="study-nav spread">
-            <button className="quiet" onClick={() => navigate(ids ? 'saved' : 'library')}><List size={17} />Về danh sách</button>
+            <button className="quiet" onClick={backToList}><List size={17} />Về danh sách</button>
           </div>}
           {words.length === 0 ? <div className="panel empty">
             <SearchX size={36} />
@@ -256,8 +270,8 @@ function App() {
               : ids ? <button className="outline" onClick={() => navigate('library')}>Mở thư viện</button>
               : <button className="primary" onClick={() => setModal({ type: 'add' })}>Thêm từ</button>}
           </div> : view === 'study' ?
-            <Flashcards key={JSON.stringify([topic, band, search, Boolean(ids), deckId])} words={words} library={library}
-              notify={notify} back={() => navigate(ids ? 'saved' : 'library')} />
+            <Flashcards key={JSON.stringify([topic, band, search, studySource.mode, studySource.deckId])} words={words} library={library}
+              notify={notify} back={backToList} />
             : <WordList words={words} library={library} onDelete={word => setModal({ type: 'delete', word })}
               notify={notify} page={page} move={next => {
                 setPage(next)

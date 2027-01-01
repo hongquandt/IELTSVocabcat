@@ -1,3 +1,5 @@
+import { referencedCollocations } from './referencedCollocations.js'
+
 // Original examples. Bands are suggested practice levels.
 const byBand = {
   5: [
@@ -98,4 +100,4 @@ export const collocations = Object.entries(byBand).flatMap(([level, rows]) =>
   rows.map(([topic, term, meaning, example]) => ({
     id: 'collocation-' + term, topic, band: Number(level), term, meaning, example, pos: 'collocation'
   }))
-)
+).concat(referencedCollocations).sort((a, b) => a.band - b.band)
