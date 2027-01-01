@@ -24,13 +24,14 @@ export function Dialog({ title, close, children }) {
   )
 }
 
-export function AddForm({ topic, band, library, onAdd, close }) {
+export function AddForm({ topic, band, library, onAdd, close, defaultPos = '' }) {
   const [error, setError] = useState('')
   function submit(event) {
     event.preventDefault()
     const fields = new FormData(event.currentTarget)
     const word = Object.fromEntries([...fields].map(([field, value]) => [field, value.trim()]))
     if (!word.term || !word.meaning) return setError('Hãy điền từ tiếng Anh và nghĩa tiếng Việt.')
+    if (word.pos === 'collocation' && !/\S\s+\S/.test(word.term)) return setError('Hãy nhập một cụm gồm ít nhất hai từ tiếng Anh.')
     if (library.words.some(item => normalize(item.term) === normalize(word.term) && item.topic === word.topic)) {
       return setError('Từ này đã có trong chủ đề đã chọn.')
     }
@@ -62,11 +63,11 @@ export function AddForm({ topic, band, library, onAdd, close }) {
         </div>
         <div className="pair">
           <label>Từ loại
-            <select name="pos">
+            <select name="pos" defaultValue={defaultPos}>
               <option value="">Chọn từ loại</option>
               {Object.entries({
                 'n.': 'Danh từ', 'v.': 'Động từ', 'adj.': 'Tính từ', 'adv.': 'Trạng từ',
-                'phr. v.': 'Cụm động từ', phrase: 'Cụm từ', idiom: 'Thành ngữ', other: 'Khác'
+                'phr. v.': 'Cụm động từ', phrase: 'Cụm từ', collocation: 'Collocation (kết hợp từ)', idiom: 'Thành ngữ', other: 'Khác'
               }).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
             </select>
           </label>

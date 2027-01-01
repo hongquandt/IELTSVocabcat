@@ -18,7 +18,7 @@ export const speakingTopics = [
       ["What kind of home do you live in?","I share a two-bedroom flat with my sister. We had our doubts about living on the fourth floor without a lift, but the breeze we get through the kitchen makes up for the stairs."],
       ["Which room do you spend the most time in?","The kitchen, oddly enough. There's a table by the window that doubles as my desk, so even after we've cleared the plates away, I'm usually still there with my laptop."],
       ["What can you see from your window?","My window overlooks a school playground. If I'm working from home, I can tell when it's break time without looking at the clock because the whole place suddenly comes to life."],
-      ["Is there anything you would change about your home?","I'd put up shelves above my desk. My textbooks have gradually taken over the surface, and it'd be lovely to open my laptop without having to move a pile of books first."],
+      ["Is there anything you would change about your home?","I'd like a bit more space around my desk. When my laptop, notebook and headphones are all laid out, even finding somewhere to put my tea is a challenge. A couple of shelves would make a surprisingly big difference."],
       ["What makes a place feel like home to you?","For me it's the smell of dinner on the stove. I stayed with my aunt last summer, and the minute she fried ginger the way my mum does, even her unfamiliar kitchen felt like home."]
     ]
   },
@@ -26,10 +26,10 @@ export const speakingTopics = [
     id: "family", group: 0,
     name: "Family", vi: "Gia đình",
     questions: [
-      ["Who do you spend the most time with in your family?","My younger brother, mainly because our journeys home overlap. By the time we get off the bus, I've usually heard who scored at football and why he thinks the referee got it wrong."],
+      ["Who do you spend the most time with in your family?","Probably my younger brother. Since I started my internship we don't get home at the same time, but he usually saves me a seat at dinner. That's when I get to hear his version of the day's football match."],
       ["What do you enjoy doing as a family?","Making dumplings is a bit of a family ritual. My grandmother folds hers so neatly that you could sell them. Mine tend to burst at the edges, but somehow they're always the first to disappear."],
       ["Do you have a large family?","It depends who's coming to dinner. There are just four of us at home, but if my mum says she's invited the family, that generally means borrowing chairs from next door."],
-      ["Who in your family are you most like?","I take after my dad in the way I explain things. Ask either of us for directions and, before you know it, we'll have turned over a receipt and drawn you a little map."],
+      ["Who in your family are you most like?","I take after my dad. If Mum mentions that a chair wobbles, we'll both be there with a screwdriver before she's finished her sentence. Like father, like son, as she always says."],
       ["How do you stay in touch with relatives who live far away?","My aunt and I trade voice messages. She's usually out walking her dog when she replies, and hearing her stop to greet someone makes the distance between us feel a bit smaller."]
     ]
   },
@@ -39,7 +39,7 @@ export const speakingTopics = [
     questions: [
       ["How did you meet your closest friend?","We ended up sharing a desk on our first day of secondary school. I'd left my ruler at home, so she lent me hers. We got talking and chose to sit together for the rest of the year."],
       ["Where do you usually meet your friends?","There's a juice stall about halfway between our flats. The owner knows our orders by now, so by the time we've pulled up a couple of stools, our drinks are nearly ready."],
-      ["Do you prefer seeing friends individually or in a group?","One to one, especially if we haven't seen each other for a while. In a big group I hear the headlines, but over coffee with one friend I get to hear what's really going on."],
+      ["Do you prefer seeing friends individually or in a group?","One to one, especially after a busy week at work. If we get a quiet table somewhere, there's time to ask how things really went, rather than just swapping the short version in a group chat."],
       ["What do you value in a friend?","Someone who remembers the little things. A friend texted me after an exam I'd only mentioned in passing. It was a tiny gesture, but it made me feel she'd genuinely been listening."],
       ["Do you still see friends from your childhood?","I still see one whenever we're both home for Tet. Months can go by without much contact, yet once we sit down together we pick up exactly where we left off."]
     ]
@@ -60,7 +60,7 @@ export const speakingTopics = [
     name: "Morning routines", vi: "Thói quen buổi sáng",
     questions: [
       ["What do you usually do first in the morning?","I put the kettle on and pull back the curtains while it boils. It's a small routine, but by the time I've made my tea, I've usually worked out what needs doing first."],
-      ["Do you enjoy getting up early?","Only if there's something worth getting up for. I'll happily set an alarm for a sunrise walk, whereas getting out of bed for a lecture at the very same hour takes real effort."],
+      ["Do you enjoy getting up early?","I like being up before the streets get busy. Getting out of bed is another matter, especially on a Monday, but once I've had breakfast and got a seat on the bus I'm glad I made the effort."],
       ["How much time do you need to get ready?","I can be out of the door in half an hour, provided I've packed my bag the night before. Looking for a missing key is the sort of thing that throws my whole morning off."],
       ["Are your weekend mornings different?","Sunday mornings run at a much slower pace. I leave the alarm off and head out for breakfast once the rush has died down, so the stall owner has time for a chat."],
       ["Has your morning routine changed recently?","I've taken to charging my phone in the living room. I used to lose ten minutes scrolling before I'd even sat up, so that one change has made mornings feel much less rushed."]
@@ -92,22 +92,22 @@ export const speakingTopics = [
     id: "studies", group: 1,
     name: "Studies", vi: "Việc học",
     questions: [
-      ["What are you studying at the moment?","I'm doing a graphic design course at college. At the moment we're working on page layouts, and it's surprised me how moving a headline a centimetre can change what you notice first."],
-      ["Why did you choose that subject?","I got into design almost by accident. Our school club needed a poster, I volunteered to make it, and I ended up enjoying the design work more than the event itself."],
-      ["Which part of your course do you enjoy most?","The studio sessions, hands down. Last week we had to design three covers for the same novel, and seeing how differently my classmates interpreted it gave me ideas I'd never have come up with alone."],
-      ["Do you prefer studying alone or with classmates?","A mixture works best for me. I like having a first go on my own so I know exactly where I'm stuck. Then a chat with a classmate tends to be much more productive."],
-      ["What would you like to study next?","I'd like to have a go at animation. I've filled sketchbooks with characters, but making one look tired just through the way it walks would be a whole new challenge."]
+      ["What are you studying at the moment?","I'm focusing on software engineering and putting it into practice through my internship. Testing has been the biggest surprise so far. A program can work perfectly when I try it and still go wrong the moment someone uses it differently."],
+      ["Why did you choose that subject?","I got into it through a small problem at school. Our football team kept losing track of who was playing, so I made a simple sign-up page. Seeing my friends actually use it made me want to learn how to build things properly."],
+      ["Which part of your course do you enjoy most?","The practical assignments are my favourite. In one class we swapped programs and tried each other's work. A classmate found a way to break mine in about thirty seconds, which taught me more about testing than a page of notes ever could."],
+      ["Do you prefer studying alone or with classmates?","I like to have a go on my own first. Once I've worked out exactly where I'm stuck, sitting down with a classmate is usually more useful than staring at the same code for another hour."],
+      ["What would you like to study next?","I'd like to learn more about designing apps that are easy to use. I can get a screen to do what I intended, but watching someone hesitate over which button to press shows me how much I still have to learn."]
     ]
   },
   {
     id: "work", group: 1,
     name: "Work", vi: "Công việc",
     questions: [
-      ["What kind of work do you do?","I work part-time in a bookshop near campus. Some shifts are mostly unpacking deliveries, but on a good afternoon I get to help someone track down a book they half remember from childhood."],
-      ["What do you like about your job?","It's the recommendations I enjoy most. A customer once came back especially to tell me she'd finished the novel I'd suggested on her train home. That really made my day."],
-      ["Is there anything difficult about your work?","Keeping track of requests when there's a queue can be tricky. I've learnt to jot down a title as soon as someone asks for it, otherwise the next conversation drives it straight out of my head."],
-      ["Do you prefer working in the morning or the afternoon?","I'd take the early shift. There's usually a quiet hour before the shop fills up, which is just enough time to sort out the display without getting in anybody's way."],
-      ["What job would you like to try in the future?","I'd love to illustrate children's books. Handling picture books all day has made me notice how much of a story you can tell before a child has even learnt to read."]
+      ["What kind of work do you do?","I'm a software engineering intern. At the moment I fix small bugs and write tests for the changes I make. Before a fix goes out, I talk it through with a more experienced developer, which is usually where I learn the most."],
+      ["What do you like about your job?","I like seeing a small change make someone's day easier. Last week I fixed a form that kept wiping out what people had typed. It was only a few lines of code, but it saved people from starting all over again."],
+      ["Is there anything difficult about your work?","Finding my way around code that other people wrote is probably the hardest part. When I get stuck, I try to narrow it down to one specific question. That gets me much better advice than simply saying something doesn't work."],
+      ["Do you prefer working in the morning or the afternoon?","Mornings, especially for work that needs concentration. If I have a quiet hour before our first meeting, I can usually work out why something's gone wrong. In the afternoon I'm happier testing it with someone else."],
+      ["What job would you like to try in the future?","I'd like a full-time developer role after my internship. So far I've worked on small pieces of other people's projects. I'd love to see a feature through from the first conversation with a user to the day they actually use it."]
     ]
   },
   {
@@ -115,10 +115,10 @@ export const speakingTopics = [
     name: "Learning English", vi: "Học tiếng Anh",
     questions: [
       ["When did you start learning English?","I started at primary school, when learning English mostly meant playing games. I still remember sorting buttons by colour because our teacher let whoever named the colour first keep the brightest one."],
-      ["How do you practise speaking English?","I talk myself through recipes in English. If I can't think of a word like whisk, I try describing what my hand is doing instead. It gets me used to keeping a sentence going."],
-      ["Which part of English do you find difficult?","I find it hard to hear where one word ends and the next begins. With a short recording, I can replay the bit I missed and say it back until the rhythm starts to make sense."],
-      ["Have you used English outside class recently?","Yes, a visitor stopped me to ask about the post office. I could see my directions weren't getting through, so I offered to walk with her and we ended up chatting all the way there."],
-      ["What English skill would you most like to improve?","I'd like to tell a story without losing the thread. Sometimes I'm so busy looking for one exact word that by the time I've found it, I've practically given away the ending."]
+      ["How do you practise speaking English?","I sometimes practise by explaining a change I've made as if I were talking to a friend. If I can't say what the change does without using three technical terms, I try again in everyday English."],
+      ["Which part of English do you find difficult?","I find quick follow-up questions tricky. I might understand every word in a presentation and still miss a short question afterwards. Replaying interviews helps me get used to how words run together in conversation."],
+      ["Have you used English outside class recently?","Yes, I used it at work this week. A colleague asked how to reproduce a bug, so I walked her through the steps in English. Having the screen in front of us made it easier to check we meant the same thing."],
+      ["What English skill would you most like to improve?","I'd like to explain an idea clearly when someone puts me on the spot. I can usually find the words if I've rehearsed, but I'd love to be just as comfortable answering an unexpected question."]
     ]
   },
   {
@@ -127,17 +127,17 @@ export const speakingTopics = [
     questions: [
       ["Do you remember your first teacher?","I do, particularly the reading corner she set up. Whenever I finished early, she'd quietly slide a book onto my desk, which made reading feel like a treat I'd earned."],
       ["What qualities do you like in a teacher?","I appreciate a teacher who can sit through a few seconds of silence. If I'm given time to finish a thought, I usually work out the answer myself, and that tends to stick."],
-      ["Has a teacher ever encouraged you to try something new?","My art teacher talked me into entering a poster competition. I nearly backed out, but seeing my poster hanging beside work from other schools gave me the nerve to enter again the following year."],
+      ["Has a teacher ever encouraged you to try something new?","My computing teacher encouraged me to show a little program I'd written to the rest of the class. I was nervous it might go wrong in front of everyone, but answering their questions turned out to be the best part."],
       ["Do you prefer lessons with lots of discussion?","Generally, yes, as long as there's a clear question to start with. Hearing a classmate explain a problem in everyday language has often made something click for me."],
-      ["Would you like to be a teacher?","I'd like to teach a small drawing class someday. When I sketch with my cousin, my favourite part is seeing her take a suggestion and turn it into something I wouldn't have thought of."]
+      ["Would you like to be a teacher?","I'd enjoy teaching a beginner to code one day. My mentor has a knack for asking one question that helps me find my own answer. I'd love to be able to do that for someone else."]
     ]
   },
   {
     id: "libraries", group: 1,
     name: "Libraries", vi: "Thư viện",
     questions: [
-      ["How often do you visit a library?","Twice a week or so, usually when I've got a gap between classes. The café downstairs gets so noisy at lunchtime that I head straight for the library if I've got a deadline coming up."],
-      ["What do you usually do at the library?","I browse the design magazines, particularly the older issues. If a layout catches my eye, I sketch it in my notebook and note the issue number so I can trace it later."],
+      ["How often do you visit a library?","I still go most Saturdays, although I go less often now that I'm working during the week. An hour in a quiet corner is usually enough to get through a chapter I've been putting off."],
+      ["What do you usually do at the library?","I usually browse a couple of books on the same subject. If one explanation of a programming idea goes over my head, seeing it drawn out by another author often makes it click."],
       ["Did you use libraries as a child?","My dad used to take me every Saturday. I had a system of borrowing one animal book and one funny story, which meant there was always something I felt like reading once I got home."],
       ["Where do you like to sit in a library?","There's a desk by the window that I make a beeline for. When my eyes get tired, I can look up from the page and watch the cyclists go past for a minute."],
       ["What would make your local library better?","One late opening a week would make a huge difference. A friend of mine works until six and has to return her books through the slot because the doors are already locked."]
@@ -147,11 +147,11 @@ export const speakingTopics = [
     id: "time-management", group: 1,
     name: "Time management", vi: "Quản lý thời gian",
     questions: [
-      ["How do you keep track of your tasks?","I keep a slip of paper beside my keyboard with the three things I most need to finish. A longer list tends to disappear under other papers, whereas three items actually get my attention."],
+      ["How do you keep track of your tasks?","I put my main task at the top of a short list and write down the next small step underneath. Something like checking what happens with an empty form is much easier to start than a vague reminder to fix it."],
       ["Do you usually arrive early for appointments?","Usually about ten minutes early, especially if I've never been there before. I've been caught out by buildings with two entrances, so I like having time to find the right one."],
-      ["Which part of the day is busiest for you?","Late afternoon is a bit of a squeeze. There's barely an hour between my last class and the start of my shift, so whether I get to sit down for lunch often depends on the bus."],
+      ["Which part of the day is busiest for you?","Late afternoon, usually. That's when I need to finish testing whatever I've changed and let my mentor know how it went. I leave myself a few minutes to write it down while the details are still fresh."],
       ["What do you do when two plans clash?","First I see whether either plan can move. If a friend has already bought tickets, for instance, I'll work around that and ring the other person while there's still time to rearrange things."],
-      ["Are you better at managing your time now than before?","Much better. I used to book things back to back, so one delayed bus would throw off the whole day. Now I leave a little breathing space between appointments."]
+      ["Are you better at managing your time now than before?","I think so. I used to assume a task was finished as soon as the code worked on my laptop. These days I leave time to test it properly and deal with any questions that come up."]
     ]
   },
   {
@@ -159,28 +159,28 @@ export const speakingTopics = [
     name: "Writing by hand", vi: "Viết tay",
     questions: [
       ["When do you use a pen these days?","Mostly when I write birthday cards. Typing would be quicker, but I still have a note my aunt wrote me years ago, and half its charm is that I'd recognise her handwriting anywhere."],
-      ["Do you like your handwriting?","When I take my time, yes. You can tell exactly when I started rushing through a lecture, though, because the neat words at the top of the page gradually turn into a wavy line."],
+      ["Do you like your handwriting?","It's fairly neat until I start taking notes in a hurry. If you looked at my notebook after a team meeting, you'd see the first few lines written carefully and the last idea squeezed into the margin."],
       ["Did you enjoy handwriting practice at school?","I liked copying poems because getting the spacing right made the finished page feel quite special. A page full of the same letter was another matter. My mind would wander by the second line."],
       ["What sort of pen do you prefer?","I go for a fine black gel pen that dries quickly. I tend to drag the side of my hand across the page, so anything that smudges leaves me with a blue hand by lunchtime."],
-      ["Would you rather take notes by hand or type them?","For a discussion I'd reach for a notebook. I can link two ideas with an arrow while someone's still speaking, which is fiddly to do on a laptop. For a long list of facts, I'd type."]
+      ["Would you rather take notes by hand or type them?","For a discussion, I'd reach for a pen. I can draw how two parts of a program fit together while someone is still explaining it. Once we've made a decision, I type up the bits we'll need again."]
     ]
   },
   {
     id: "teamwork", group: 1,
     name: "Teamwork", vi: "Làm việc nhóm",
     questions: [
-      ["Do you enjoy working in a team?","Yes, when we've agreed on who's doing what. On our last project I handled the drawings while a classmate checked the measurements, and we caught mistakes that either of us working alone would have missed."],
-      ["What role do you usually take in a group?","I tend to be the organiser. I don't mind chasing up a missing file or finding a room, especially if it means we can spend the actual meeting making decisions."],
-      ["How do you share ideas with teammates?","I usually bring a rough sketch. It's much easier for someone to point to a corner and suggest moving it than to guess what I mean from a long explanation."],
-      ["Do you prefer small or large teams?","Three people is about right for me. You get a couple of different perspectives, yet you can usually find an afternoon when everyone is free without spending a week exchanging messages."],
-      ["What have you learnt from working with other people?","I've learnt to leave space for people who take a while to speak up. On one project the quietest person spotted that we'd drawn the whole plan to the wrong scale."]
+      ["Do you enjoy working in a team?","Yes, especially when we're trying to work out why something has gone wrong. I'll explain what I expected a page to do, and a teammate will try it a slightly different way. Quite often that's enough to uncover the problem."],
+      ["What role do you usually take in a group?","As the intern, I often try a new feature as if I were using it for the first time. Being new actually helps, because I'll ask about a button or a label the rest of the team has stopped noticing."],
+      ["How do you share ideas with teammates?","If it's an idea for a screen, I sketch it on paper first. People are much more willing to suggest a change when they know I've spent two minutes on the drawing rather than two days building it."],
+      ["Do you prefer small or large teams?","I like working in a small team. There are enough people to learn from, but I still know who to ask if a change I'm making might affect somebody else's work."],
+      ["What have you learnt from working with other people?","I've learnt to say when I don't understand something. In my first week I nodded along to an explanation and then spent an afternoon on the wrong task. These days I repeat the idea back in my own words before I start."]
     ]
   },
   {
     id: "cooking", group: 2,
     name: "Cooking", vi: "Nấu ăn",
     questions: [
-      ["Do you cook often?","Most evenings, yes. If I've had a late shift, I'll just toss whatever vegetables are left in the fridge into a hot pan. I can have dinner on the table before a takeaway would arrive."],
+      ["Do you cook often?","Most evenings, yes. If I get back late from the office, I make fried rice with whatever's left in the fridge. The nice thing about cooking for myself is that dinner can be on the table in ten minutes."],
       ["Who taught you how to cook?","My grandmother taught me a bit at a time. I spent weeks peeling garlic before she let me near the stove, but by then I'd picked up quite a lot just from watching her."],
       ["What dish are you good at making?","Tomato and egg soup is my go-to dish. I let the tomatoes soften until they're almost a sauce before adding the water, which gives the soup a much richer flavour."],
       ["Do you follow recipes closely?","The first time, I stick to the recipe fairly closely. Once I know how it's supposed to taste, I'll cut back on the chilli for my sister or add an extra handful of herbs for myself."],
@@ -193,9 +193,9 @@ export const speakingTopics = [
     questions: [
       ["What do you usually have for breakfast?","Usually noodles from a stall near the bus stop. I'm such a regular that the owner starts on my bowl when she spots me crossing the road. She even remembers I like extra lime."],
       ["Do you eat breakfast at the same time every day?","On weekdays it's tied to my bus timetable, so I eat at about seven. On Sundays I let myself sleep in, and what I call breakfast would probably count as lunch to anyone else."],
-      ["Do you prefer a sweet or savoury breakfast?","Savoury, especially on a day when lunch might be late. An egg sandwich keeps me going through a morning of classes, and I can save the sweet stuff for a coffee break."],
+      ["Do you prefer a sweet or savoury breakfast?","Savoury, particularly on workdays. An egg sandwich usually keeps me going until lunch, whereas if I just grab a sweet bun on the way in, I'm looking for a snack halfway through the morning."],
       ["Did you have a favourite breakfast as a child?","Sticky rice wrapped in a banana leaf. My mum would buy me a parcel on our way to school, and peeling back the warm leaf was almost as much fun as eating what was inside."],
-      ["Who do you usually eat breakfast with?","On workdays I normally eat on my own because my shift starts early. Every so often my flatmate has an early class too, and we'll grab two stools at our usual stall."]
+      ["Who do you usually eat breakfast with?","On weekdays I usually eat on my own before work. Sometimes another intern gets off at the same bus stop and we have noodles together. It's a nice chance to talk about something other than what's on our screens."]
     ]
   },
   {
@@ -204,7 +204,7 @@ export const speakingTopics = [
     questions: [
       ["Which do you drink more often, coffee or tea?","Tea, by quite a margin. There's nearly always a pot on our kitchen table, so I top up my cup without thinking. Coffee is more of a treat I go out for."],
       ["How do you take your coffee?","I like mine over ice with just a little condensed milk. I give it a good stir before the first sip, otherwise all the sweetness sits at the bottom of the glass."],
-      ["Is there a café you go back to regularly?","There's a place tucked away above a stationery shop. The coffee's good, but what keeps me coming back is the big window table where I can spread out a whole week's worth of sketches."],
+      ["Is there a café you go back to regularly?","There's a little café halfway between the bus stop and the office. I went in to get out of the rain one morning, and the owner remembered my order the next time. That's what keeps me going back."],
       ["Do you ever make tea for other people?","I make ginger tea whenever my aunt drops by. She likes a bit of a kick, so I slice the ginger quite thin and give it a few extra minutes before I pour hers."],
       ["Has your taste in drinks changed?","Definitely. I used to pick a drink by how much syrup came with it. Now that I cook more, I'd rather have something simple, like plain tea that lets me taste what I'm eating."]
     ]
@@ -217,14 +217,14 @@ export const speakingTopics = [
       ["Do you make a list before shopping?","For groceries I do. I'll check the fridge before I leave and scribble down what's missing, because I'm perfectly capable of going out for eggs and coming back with everything except eggs."],
       ["Do you prefer going shopping alone?","For errands, yes, I like to get in and out. Clothes are different. My sister once talked me out of a bargain jacket that only felt comfortable when I kept both arms perfectly still."],
       ["When did you last buy something online?","Last week, when the strap on my watch split. The online shop had photographed each size beside a ruler, so I could match it to my old strap without guessing."],
-      ["Have you ever saved up to buy something?","I put a little aside from every weekend shift for a pair of running shoes. By the time I could afford them I'd tried on three pairs and knew exactly which ones fitted."]
+      ["Have you ever saved up to buy something?","Yes, for a pair of running shoes. I put a little money aside each week and tried them on twice before I bought them. Having to save for them made me pay much more attention to how they felt than to the brand."]
     ]
   },
   {
     id: "clothes", group: 2,
     name: "Clothes", vi: "Quần áo",
     questions: [
-      ["What clothes do you wear most often?","Loose trousers and a cotton shirt most days. I spend a fair bit of time standing on the bus, so I like clothes I can move in that still look presentable when I get to class."],
+      ["What clothes do you wear most often?","Usually chinos and a plain T-shirt, with a shirt over it if the office is chilly. It's a fairly relaxed place, so I can dress comfortably and still feel presentable if someone introduces me to a new colleague."],
       ["Do you have a favourite item of clothing?","A denim jacket my sister passed on to me. It's faded at the elbows and the lining has been mended twice, but I reach for it more often than anything I've bought new."],
       ["Do you plan what to wear the night before?","Only if I've got an early start. Laying things out at night spares me that moment when I'm halfway out of the door and realise the shirt I wanted is still on the washing line."],
       ["What colours do you like wearing?","I'm drawn to dark green. It works with nearly everything I own, which is probably why I only noticed how many green shirts I had when I hung them out to dry together."],
@@ -235,7 +235,7 @@ export const speakingTopics = [
     id: "exercise", group: 2,
     name: "Exercise", vi: "Tập thể dục",
     questions: [
-      ["How do you usually get some exercise?","I fit most of it into the walk I take after dinner. There's a loop round my block with a slight uphill stretch, so if I pick up the pace I feel I've had a decent workout."],
+      ["How do you usually get some exercise?","I make a point of going for a walk after dinner. On days when I've spent hours at my desk, even a twenty-minute loop round the block makes a difference. I often take a longer route if it's cool outside."],
       ["Do you prefer exercising indoors or outdoors?","Outdoors when I can. Give me a bridge to walk to or a path I've never tried and I'll keep going much longer than I would watching the numbers on a treadmill."],
       ["What sport did you play at school?","Badminton was the one I played regularly. We kept a net rolled up in our classroom, so if lunch ran a bit longer than usual we could squeeze in a game before the bell."],
       ["Do you enjoy exercising with someone else?","I do, especially on Saturday mornings. If I were going on my own I'd probably hit snooze, but knowing my cousin's already lacing up her shoes gets me out of bed."],
@@ -249,7 +249,7 @@ export const speakingTopics = [
       ["What time do you usually go to bed?","I'm usually in bed by eleven on weeknights. I've learnt to put my book down halfway through a quiet chapter, because if I get to a cliffhanger I'll be there for another half hour."],
       ["Are you a light sleeper?","In an unfamiliar room, very much so. A lift door closing down the hall will wake me, yet at home I can sleep through the ceiling fan rattling right above my head."],
       ["Do you ever take a nap during the day?","Sometimes, if I've had an early start. I set a twenty-minute alarm before I lie down because an accidental two-hour nap leaves me wide awake when it's actually time for bed."],
-      ["What helps you relax before bed?","Listening to a gentle radio interview helps me wind down. I leave the phone out of reach, so once the programme ends I'm less tempted to start looking for something else to listen to."],
+      ["What helps you relax before bed?","I put my laptop away and read a few pages of a novel. If I've been puzzling over something at work, following a story gives my mind somewhere else to go before I switch off the light."],
       ["Do you sleep well when you travel?","The first night is usually a bit patchy. Taking my own pillowcase helps more than I expected. There's something about that familiar feel that makes a strange room easier to settle into."]
     ]
   },
@@ -268,7 +268,7 @@ export const speakingTopics = [
     id: "music", group: 3,
     name: "Music", vi: "Âm nhạc",
     questions: [
-      ["When do you listen to music?","Mostly on the bus home. I've got a playlist that's almost exactly the length of my journey, so when the last song comes on I know to look up for my stop."],
+      ["When do you listen to music?","Mostly on the way home from the office. If I've been thinking about the same problem all afternoon, putting on a familiar album helps me switch off before I get through my front door."],
       ["What kind of music do you enjoy?","I go for stripped-back acoustic songs. When it's just a voice and a guitar, you can hear little things like a finger sliding along a string, and that makes the performance feel quite intimate."],
       ["Do you ever sing along to songs?","I do when I'm washing up. The running tap covers the notes I miss, which makes me braver than I'd ever be at karaoke. My flatmate can usually tell what I'm listening to anyway."],
       ["Have you been to a live concert?","Yes, a friend took me to see a local band in a courtyard. We were so close that I could hear the drummer counting everyone in, something I'd never noticed on their recordings."],
@@ -323,7 +323,7 @@ export const speakingTopics = [
     id: "mobile-phones", group: 3,
     name: "Mobile phones", vi: "Điện thoại",
     questions: [
-      ["What do you use your phone for most?","Maps are what I'd miss most. Whenever someone recommends a café I drop a pin, so when I find myself in an unfamiliar neighbourhood I've already got somewhere in mind to try."],
+      ["What do you use your phone for most?","Messages and maps get the most use. I rely on maps to work out where to change buses, especially if I'm meeting friends after work. I save the stop before I leave so I can find it even if the signal drops."],
       ["When did you get your first phone?","I got one when I was old enough to take the bus to school alone. It could barely do more than call or text, but letting my parents know I'd got there was the whole point."],
       ["Do you take your phone everywhere?","Nearly everywhere. Swimming is the exception, and I actually look forward to leaving it in the locker. By the time I get out, whatever seemed so urgent an hour ago can usually wait a bit longer."],
       ["Which phone feature do you find especially handy?","The torch, funnily enough. Last week I dropped an earring under the sofa, and holding the phone flat against the floor made the metal catch the light. I'd never have spotted it otherwise."],
@@ -336,9 +336,9 @@ export const speakingTopics = [
     questions: [
       ["Do you send more texts or voice messages?","Texts, mainly because the other person can read them wherever they are. If I'm telling a funny story, though, I'll send a voice message. Half the joke tends to be in the way someone said something."],
       ["Who do you message most often?","My sister, even though we live together. If you read our chat you'd think we ran a tiny grocery shop, because most of it is one of us checking what the other has picked up."],
-      ["Do you reply to messages straight away?","It depends on what the message needs. I can confirm a meeting time in seconds, but if a friend's having a rough day I'd rather wait until I can give them my full attention."],
+      ["Do you reply to messages straight away?","If someone at work is waiting for a quick answer, I try to reply straight away. When I'm in the middle of something that takes concentration, though, I usually finish that bit first so I don't lose my train of thought."],
       ["Do you use emojis when you chat?","I do with people I know well. A raised eyebrow from my sister tells me exactly how she feels about something, whereas I'd probably need a whole sentence to say the same thing to a tutor."],
-      ["Have you ever sent a message to the wrong person?","I once sent my shopping list to my tutor, whose name was right above my sister's. She wrote back asking whether I was sure we had enough eggs. That reply spared me a fair bit of embarrassment."]
+      ["Have you ever sent a message to the wrong person?","I once sent my sister a message meant for my mentor asking if she had time to look at my code. She replied that she'd happily judge the colours. I noticed my mistake before I sent her the link."]
     ]
   },
   {
@@ -356,7 +356,7 @@ export const speakingTopics = [
     id: "public-transport", group: 4,
     name: "Public transport", vi: "Phương tiện công cộng",
     questions: [
-      ["What public transport do you use most?","The bus, usually the one that takes me straight from my block of flats to college. Having a stop practically on my doorstep makes it an easy choice, particularly when it's pouring outside."],
+      ["What public transport do you use most?","I take the bus to the office most days. There's a stop a few minutes from my flat, and the route follows the river for a while. If I leave early enough to get a seat, it's quite a pleasant commute."],
       ["Do you usually get a seat on the bus?","If I get the bus before seven, I can usually take my pick of seats. Half an hour later, it's a different story. Sometimes there's barely space to move away from the doors."],
       ["How do you spend time on public transport?","I listen to interviews and watch the streets go by. I'd love to use that time to read, but even looking down at a timetable for too long can make me feel queasy on a moving bus."],
       ["What do you like about your usual route?","There's a stretch where the road follows the river. I look up from whatever I'm doing there, because seeing the boats come in is a lovely way to start an otherwise fairly ordinary commute."],
@@ -389,7 +389,7 @@ export const speakingTopics = [
     id: "weather", group: 4,
     name: "Weather", vi: "Thời tiết",
     questions: [
-      ["What kind of weather do you enjoy?","I like those cool, clear mornings just after a downpour. The pavements are still wet but the air feels fresh, and I can walk all the way to class without arriving hot and bothered."],
+      ["What kind of weather do you enjoy?","I like cool, bright mornings just after it's rained. I sometimes get off the bus a stop early on days like that. By the time I reach the office, I feel much more awake than if I'd stayed on until the last stop."],
       ["Do you check the weather forecast?","I do whenever I'm about to hang up a load of washing. I've been caught halfway through lunch by a sudden shower often enough that checking the forecast is almost a reflex now."],
       ["What do you do on a rainy afternoon?","I quite enjoy being indoors for one. I'll put the kettle on and pick a film I've been saving. The sound of the rain against the balcony door makes a fairly ordinary afternoon feel cosy."],
       ["Does the weather affect what you wear?","Absolutely. Once the rainy season starts, I keep a light jacket rolled up in my bag. I also wear shoes that dry overnight, having once had to put on a still-damp pair the next morning."],

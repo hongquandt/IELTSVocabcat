@@ -1,4 +1,5 @@
 import { additionalWords } from './additionalWords.js'
+import { collocations } from './collocations.js'
 
 // Band gợi ý, từ, từ loại, phiên âm Anh-Anh, nghĩa và ví dụ.
 const sets = {
@@ -153,4 +154,4 @@ export const vocabulary = Object.entries(additionalWords).flatMap(([topic, extra
   return rows.map(([band, term, pos, ipa, meaning, example], order) => ({
     id: topic + '-' + term, topic, band, term, pos, ipa, meaning, example, order
   }))
-}).sort((a, b) => a.order - b.order)
+}).sort((a, b) => a.order - b.order).concat(collocations)

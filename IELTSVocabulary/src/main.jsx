@@ -110,6 +110,7 @@ function Filters({ query, setQuery, band, setBand }) {
 function App() {
   const library = useLibrary()
   const [view, setView] = useState('library')
+  const [collocationsOnly, setCollocationsOnly] = useState(false)
   const [route, setRoute] = useState(window.location.hash)
   const reading = route === '#ielts' || route === '#reading' || route.startsWith('#reading/')
   const chain = route === '#chain'
@@ -132,7 +133,9 @@ function App() {
   const resultsRef = useRef()
 
   const ids = view === 'saved' ? library.saved : savedIds
-  const pool = ids ? library.words.filter(word => ids.includes(word.id)) : library.words
+  const collocationView = view === 'library' && collocationsOnly
+  const collocations = library.words.filter(word => word.pos === 'collocation')
+  const pool = ids ? library.words.filter(word => ids.includes(word.id)) : collocationView ? collocations : library.words
   const search = normalize(query)
   const matches = pool.filter(word => (!band || word.band === band) &&
     (!search || normalize(word.term).includes(search) || normalize(word.meaning).includes(search)))
@@ -184,6 +187,7 @@ function App() {
   function add(word) {
     library.add(word)
     navigate('library', true)
+    setCollocationsOnly(word.pos === 'collocation')
     close()
     notify('Đã thêm “' + word.term + '” vào thư viện.')
     window.scrollTo(0, 0)
@@ -197,6 +201,17 @@ function App() {
     </div>}
     {speaking ? <Speaking route={route} /> : reading ? <Reading route={route} /> : chain ? <WordChain words={library.words} /> : <main className="container">
       <Banner library={library} view={view} />
+      {view === 'library' && <section className="study-source">
+        <div className="source-buttons" role="group" aria-label="Nội dung thư viện">
+          <button aria-pressed={!collocationsOnly} onClick={() => { setCollocationsOnly(false); setPage(1) }}>
+            <BookOpen size={17} />Tất cả từ vựng
+          </button>
+          <button aria-pressed={collocationsOnly} onClick={() => { setCollocationsOnly(true); setPage(1) }}>
+            <Link2 size={17} />Collocations <small>{collocations.length}</small>
+          </button>
+        </div>
+        {collocationsOnly && <p className="hint">Học các từ thường đi cùng nhau. Chọn band luyện tập gợi ý bên dưới.</p>}
+      </section>}
       {view === 'study' && <section className="study-source" aria-label="Chế độ flashcard">
         <div className="source-buttons" role="group" aria-label="Nguồn từ để học">
           <button aria-pressed={ids === null} onClick={() => { if (ids !== null) selectStudySource(null) }}>
@@ -236,7 +251,7 @@ function App() {
           </div>}
           {words.length === 0 ? <div className="panel empty">
             <SearchX size={36} />
-            <h2>{pool.length ? 'Không tìm thấy từ phù hợp' : ids ? 'Bạn chưa lưu từ nào' : 'Thư viện đang trống'}</h2>
+            <h2>{pool.length ? 'Không tìm thấy từ phù hợp' : ids ? 'Bạn chưa lưu từ nào' : collocationView ? 'Chưa có collocation nào' : 'Thư viện đang trống'}</h2>
             {pool.length ? <button className="outline" onClick={clearFilters}>Xóa bộ lọc</button>
               : ids ? <button className="outline" onClick={() => navigate('library')}>Mở thư viện</button>
               : <button className="primary" onClick={() => setModal({ type: 'add' })}>Thêm từ</button>}
@@ -251,7 +266,7 @@ function App() {
         </div>
       </div>
     </main>}
-    {modal?.type === 'add' && <AddForm {...{ topic, band, library, close }} onAdd={add} />}
+    {modal?.type === 'add' && <AddForm {...{ topic, band, library, close }} defaultPos={!routedView && collocationView ? 'collocation' : ''} onAdd={add} />}
     {modal?.type === 'deck' && <DeckBuilder words={pool} close={close} create={deck => { library.addDeck(deck); studyDeck(deck) }} />}
     {modal?.type === 'sources' && <Sources close={close} />}
     {modal?.type === 'delete' && <ConfirmDelete word={modal.word} close={close} remove={() => {
